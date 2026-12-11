@@ -84,6 +84,7 @@ class GlobalShortcutsManager;
 class MimeData;
 class OrganizeDialog;
 class PlaylistListContainer;
+class PlaylistFolderSync;
 class QueueView;
 class SystemTrayIcon;
 #ifdef HAVE_TAGFETCHER
@@ -382,6 +383,7 @@ class MainWindow : public QMainWindow, public PlatformInterface {
   FileView *file_view_;
   DeviceViewContainer *device_view_;
   PlaylistListContainer *playlist_list_;
+  PlaylistFolderSync *playlist_folder_sync_ = nullptr;
   QueueView *queue_view_;
 
   Lazy<SettingsDialog> settings_dialog_;

@@ -1783,6 +1783,8 @@ if(HAVE_PLEX)
   )
 endif()
 
+include(cmake/PlaylistFolderSync.cmake)
+
 qt_wrap_cpp(SOURCES ${HEADERS})
 qt_wrap_ui(SOURCES ${UI})
 qt_add_resources(SOURCES data/data.qrc data/icons.qrc)

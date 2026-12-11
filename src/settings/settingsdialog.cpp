@@ -62,6 +62,7 @@
 #include "collectionsettingspage.h"
 #include "backendsettingspage.h"
 #include "playlistsettingspage.h"
+#include "playlistfoldersyncsettingspage.h"
 #include "scrobblersettingspage.h"
 #include "coverssettingspage.h"
 #include "lyricssettingspage.h"
@@ -145,6 +146,7 @@ SettingsDialog::SettingsDialog(const SharedPtr<Player> player,
   AddPage(Page::Collection, new CollectionSettingsPage(this, collection, collection->backend(), collection->model(), collection->model()->directory_model(), this), general);
   AddPage(Page::Backend, new BackendSettingsPage(this, player, audio_device_listers, this), general);
   AddPage(Page::Playlist, new PlaylistSettingsPage(this, this), general);
+  AddPage(Page::PlaylistFolderSync, new PlaylistFolderSyncSettingsPage(this, this), general);
   AddPage(Page::Scrobbler, new ScrobblerSettingsPage(this, scrobbler, this), general);
   AddPage(Page::Covers, new CoversSettingsPage(this, cover_providers, this), general);
   AddPage(Page::Lyrics, new LyricsSettingsPage(this, lyrics_providers, this), general);

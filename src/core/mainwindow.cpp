@@ -145,6 +145,7 @@
 #include "playlist/playlistcontainer.h"
 #include "playlist/playlistlistcontainer.h"
 #include "playlist/playlistmanager.h"
+#include "playlist/playlistfoldersync.h"
 #include "playlist/playlistsequence.h"
 #include "playlist/playlistview.h"
 #include "playlist/playlistfilter.h"
@@ -954,6 +955,11 @@ MainWindow::MainWindow(Application *app,
   // Load playlists
   app_->playlist_manager()->Init(ui_->playlist_sequence, ui_->playlist);
 
+  // Optional: keeps the favorite playlists in sync with a folder of playlist files, it does nothing unless enabled in the settings.
+  playlist_folder_sync_ = new PlaylistFolderSync(app_->playlist_manager(), app_->playlist_backend(), this);
+  QObject::connect(playlist_folder_sync_, &PlaylistFolderSync::Error, this, &MainWindow::ShowErrorDialog);
+  playlist_folder_sync_->ReloadSettings();
+
   queue_view_->SetPlaylistManager(app_->playlist_manager());
 
   // This connection must be done after the playlists have been initialized.
@@ -1237,6 +1243,7 @@ void MainWindow::ReloadAllSettings() {
   file_view_->ReloadSettings();
   queue_view_->ReloadSettings();
   playlist_list_->ReloadSettings();
+  playlist_folder_sync_->ReloadSettings();
   smartplaylists_view_->ReloadSettings();
   radio_view_->ReloadSettings();
   app_->credentials_manager()->ReloadSettings();

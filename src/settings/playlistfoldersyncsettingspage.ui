@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>PlaylistFolderSyncSettingsPage</class>
+ <widget class="QWidget" name="PlaylistFolderSyncSettingsPage">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>500</width>
+    <height>400</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Playlist folder</string>
+  </property>
+  <layout class="QVBoxLayout" name="layout_playlistfoldersyncsettingspage">
+   <item>
+    <widget class="QCheckBox" name="enabled">
+     <property name="text">
+      <string>Keep favorite playlists in sync with a folder of playlist files</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="label_description">
+     <property name="text">
+      <string>Each favorite playlist is written to a file in the folder whenever it changes. Renaming a playlist renames its file, and deleting or unstarring it moves the file to the trash. Other files in the folder are never changed.</string>
+     </property>
+     <property name="wordWrap">
+      <bool>true</bool>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="options">
+     <property name="title">
+      <string>Playlist folder</string>
+     </property>
+     <layout class="QFormLayout" name="layout_options">
+      <item row="0" column="0">
+       <widget class="QLabel" name="label_folder">
+        <property name="text">
+         <string>Folder</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <layout class="QHBoxLayout" name="layout_folder">
+        <item>
+         <widget class="QLineEdit" name="folder"/>
+        </item>
+        <item>
+         <widget class="QPushButton" name="select_folder">
+          <property name="text">
+           <string>Browse...</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="label_format">
+        <property name="text">
+         <string>Format</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QComboBox" name="format"/>
+      </item>
+      <item row="2" column="0">
+       <widget class="QLabel" name="label_path_type">
+        <property name="text">
+         <string>Paths</string>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="1">
+       <widget class="QComboBox" name="path_type"/>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <spacer name="spacer_bottom">
+     <property name="orientation">
+      <enum>Qt::Orientation::Vertical</enum>
+     </property>
+     <property name="sizeHint" stdset="0">
+      <size>
+       <width>20</width>
+       <height>40</height>
+      </size>
+     </property>
+    </spacer>
+   </item>
+  </layout>
+ </widget>
+ <tabstops>
+  <tabstop>enabled</tabstop>
+  <tabstop>folder</tabstop>
+  <tabstop>select_folder</tabstop>
+  <tabstop>format</tabstop>
+  <tabstop>path_type</tabstop>
+ </tabstops>
+ <resources/>
+ <connections/>
+</ui>

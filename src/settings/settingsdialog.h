@@ -84,6 +84,7 @@ class SettingsDialog : public QDialog {
     Backend,
     Playback,
     Playlist,
+    PlaylistFolderSync,
     Scrobbler,
     Covers,
     Lyrics,
